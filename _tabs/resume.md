@@ -6,13 +6,13 @@ order: 4
 ---
 
 <div class="resume-actions">
-  <a href="{{ '/assets/docs/Phani_Srikanth_Resume_Page_1.pdf' | relative_url }}" target="_blank" rel="noopener">
-    Open page 1 as PDF
+  <a href="{{ '/assets/docs/Phani_Srikanth_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">
+    Open as PDF
   </a>
 </div>
 
-<a class="resume-page-link" href="{{ '/assets/docs/Phani_Srikanth_Resume_Page_1.pdf' | relative_url }}" target="_blank" rel="noopener" aria-label="Open page 1 of Phani Srikanth's resume as a PDF">
-  <img class="resume-page" src="{{ '/assets/img/resume/page-1.webp' | relative_url }}" alt="Page 1 of Phani Srikanth's resume" loading="eager">
+<a class="resume-page-link" href="{{ '/assets/docs/Phani_Srikanth_Resume.pdf' | relative_url }}" target="_blank" rel="noopener" aria-label="Open Phani Srikanth's resume as a PDF">
+  <img class="resume-page" src="{{ '/assets/img/resume/page-1.webp' | relative_url }}" alt="Phani Srikanth's resume" loading="eager">
 </a>
 
 <style>
