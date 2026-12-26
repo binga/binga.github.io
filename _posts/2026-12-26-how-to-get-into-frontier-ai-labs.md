@@ -1,13 +1,13 @@
 ---
 layout: post
-title: "How to get into frontier AI labs"
+title: "Possible paths into frontier AI labs (some notes)"
 date: 2026-12-26 15:00:00 +0530
 published: true
 author: ps
 slug: how-to-get-into-frontier-ai-labs
 description: "Eight credible paths into frontier AI labs for students and young graduates, plus a directory of AI residency and fellowship programs."
-categories: [Applied AI]
-tags: [career, frontier-labs, residencies, open-source, research]
+categories: [Career]
+tags: [career, frontier-labs, open-source, research]
 ---
 
 Recently a bunch of undergrad students from colleges, and a few friends, reached out to me. We had a conversation about the paths to follow to get into frontier labs. I wanted to write down what I said then as general advice that may be useful for others, so here it is.
