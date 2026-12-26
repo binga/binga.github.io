@@ -1,140 +1,60 @@
 ---
 layout: page
 title: Recommendations
+description: "A curated reading list of articles and essays on research, career, strategy, writing, and thinking recommended by Phani Srikanth."
 icon: fas fa-bookmark
 order: 5
+seo:
+  type: CollectionPage
 ---
 
-A curated list of articles and essays I find worth reading.
+{% assign recs = site.data.recommendations %}
+{% assign all_tags = '' | split: '' %}
+{% for r in recs %}
+  {% for t in r.tags %}
+    {% unless all_tags contains t %}
+      {% assign all_tags = all_tags | push: t %}
+    {% endunless %}
+  {% endfor %}
+{% endfor %}
+{% assign sorted_tags = all_tags | sort_natural %}
+{% assign grouped_years = recs | group_by: 'year' | sort: 'name' | reverse %}
 
-<style>
-.rec-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.rec-filters .tag-btn {
-  padding: 5px 14px;
-  border-radius: 20px;
-  border: 1.5px solid var(--btn-border-color, #dee2e6);
-  background: transparent;
-  color: var(--text-color, #555);
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.rec-filters .tag-btn:hover {
-  border-color: var(--link-color, #007bff);
-  color: var(--link-color, #007bff);
-}
-.rec-filters .tag-btn.active {
-  background: var(--link-color, #007bff);
-  border-color: var(--link-color, #007bff);
-  color: #fff;
-}
-.rec-count {
-  margin-bottom: 0.75rem;
-  color: var(--text-muted-color, #888);
-  font-size: 0.85rem;
-}
-.rec-timeline {
-  position: relative;
-  letter-spacing: 0.03rem;
-}
-.rec-timeline::before {
-  content: "";
-  position: absolute;
-  top: 1.5rem;
-  bottom: 1.5rem;
-  left: 77px;
-  width: 4px;
-  background-color: var(--timeline-color);
-  z-index: 1;
-}
-.rec-year-group {
-  position: relative;
-}
-.rec-year {
-  position: relative;
-  display: block;
-  height: 3.5rem;
-  margin: 0;
-  font-size: 1.5rem;
-  line-height: 2rem;
-}
-.rec-year::after {
-  content: "";
-  position: absolute;
-  top: 0.55rem;
-  left: 73px;
-  width: 12px;
-  height: 12px;
-  border: 3px solid var(--timeline-node-bg);
-  border-radius: 50%;
-  background-color: var(--timeline-year-dot-color);
-  box-shadow: 0 0 2px 0 #c2c6cc;
-  z-index: 1;
-}
-.rec-year-list {
-  margin: 0;
-  padding-left: 0;
-  list-style: none;
-}
-.rec-timeline .rec-entry {
-  position: relative;
-  display: flex;
-  min-height: 3rem;
-  padding: 0.65rem 0 0.65rem 6.5rem;
-  align-items: center;
-  gap: 1rem;
-  line-height: 1.5rem;
-}
-.rec-entry:nth-child(odd) {
-  background-color: var(--main-bg, #fff);
-  background-image: linear-gradient(to left, transparent, rgba(127, 127, 127, 0.035), rgba(127, 127, 127, 0.035), transparent);
-}
-.rec-entry::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 75px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--timeline-node-bg);
-  box-shadow: 0 0 3px 0 #c2c6cc;
-  transform: translateY(-50%);
-  z-index: 2;
-}
-.rec-timeline a.rec-title {
-  min-width: 0;
-  flex: 1;
-  border-bottom: none;
-  color: var(--text-color);
-  font-size: 1.05rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-.rec-timeline a.rec-title:hover {
-  color: var(--link-color);
-  border-bottom: none;
-}
-@media (max-width: 576px) {
-  .rec-timeline {
-    margin-top: -0.25rem;
-  }
-  .rec-timeline .rec-entry {
-    display: block;
-    padding-left: 6.5rem;
-  }
-}
-</style>
+<p>A curated list of articles and essays I find worth reading.</p>
 
-<div class="rec-filters" id="recFilters">
-  <button class="tag-btn active" data-tag="all" aria-pressed="true">All</button>
+<div class="rec-filters" id="recFilters" role="group" aria-label="Filter recommendations by topic">
+  <button type="button" class="tag-btn active" data-tag="all" aria-pressed="true">All</button>
+  {% for tag in sorted_tags %}
+    <button type="button" class="tag-btn" data-tag="{{ tag | escape }}" aria-pressed="false">{{ tag | escape }}</button>
+  {% endfor %}
 </div>
-<div class="rec-count" id="recCount"></div>
-<div class="rec-timeline" id="recList" aria-live="polite"></div>
 
-<script src="/assets/js/recommendations.js?v=20260904-3"></script>
+<p class="rec-count" id="recCount" role="status" aria-live="polite">
+  Showing {{ recs.size }} of {{ recs.size }} articles
+</p>
+
+<div class="rec-timeline" id="recList">
+  {% for group in grouped_years %}
+    <section class="rec-year-group" data-year="{{ group.name }}" aria-labelledby="rec-year-{{ group.name }}">
+      <h2 class="rec-year lead" id="rec-year-{{ group.name }}">
+        <time datetime="{{ group.name }}">{{ group.name }}</time>
+      </h2>
+      <ul class="rec-year-list">
+        {% for r in group.items %}
+          <li class="rec-entry" data-tags="|{{ r.tags | join: '|' | escape }}|">
+            <a
+              class="rec-title"
+              href="{{ r.url | escape }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{- r.title | escape -}}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>
+
+<script defer src="{{ '/assets/js/recommendations.js' | relative_url }}"></script>

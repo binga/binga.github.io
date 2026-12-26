@@ -1,0 +1,39 @@
+---
+layout: page
+title: "404: Page not found"
+permalink: /404.html
+sitemap: false
+---
+
+{% include lang.html %}
+
+<p class="lead">{{ site.data.locales[lang].not_found.statement }}</p>
+
+<p>Try one of these pages instead:</p>
+<ul>
+  <li><a href="{{ '/' | relative_url }}">Home</a></li>
+  <li><a href="{{ '/posts/' | relative_url }}">Writing</a></li>
+  <li><a href="{{ '/resume/' | relative_url }}">Resume</a> (<a href="{{ '/assets/docs/Phani_Srikanth_Resume.pdf' | relative_url }}">PDF</a>)</li>
+  <li><a href="{{ '/recommendations/' | relative_url }}">Recommendations</a></li>
+</ul>
+
+<script>
+  (function () {
+    var legacyMap = {
+      '/assets/docs/phani_srikanth_resume_page_1.pdf': '/assets/docs/Phani_Srikanth_Resume.pdf',
+      '/about': '/',
+      '/about/': '/',
+      '/about.html': '/',
+      '/blog': '/posts/',
+      '/blog/': '/posts/',
+      '/blog.html': '/posts/',
+      '/recommendations.html': '/recommendations/',
+      '/tags/benchmarking': '/tags/benchmarks/',
+      '/tags/benchmarking/': '/tags/benchmarks/'
+    };
+    var target = legacyMap[window.location.pathname.toLowerCase()];
+    if (target) {
+      window.location.replace(target);
+    }
+  })();
+</script>

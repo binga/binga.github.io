@@ -29,6 +29,7 @@ twitter:
 
 social:
   name: Phani Srikanth
+  email: phanisrikanth33@gmail.com
   links:
     - https://twitter.com/phanisrikanth33
     - https://github.com/binga
@@ -75,7 +76,7 @@ cdn:
 avatar: /assets/img/avatar.jpg
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
-social_preview_image:
+social_preview_image: /assets/img/avatar.jpg
 
 # boolean type, the global switch for TOC in posts.
 toc: true
@@ -110,9 +111,7 @@ pwa:
     enabled: true
     deny_paths:
 
-future: true
-
-paginate: 10
+future: false
 
 # The base URL of your site
 baseurl: ""

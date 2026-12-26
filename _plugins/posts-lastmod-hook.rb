@@ -6,19 +6,25 @@
 require 'open3'
 
 def normalized_post_content(content)
-  content.sub(/\A---\s*\n(.*?)\n---\s*\n/m) do
+  utf8 = content.dup.force_encoding(Encoding::UTF_8).scrub
+  normalized = utf8.sub(/\A---\s*\n(.*?)\n---\s*\n/m) do
     front_matter = Regexp.last_match(1)
     front_matter = front_matter.lines.reject do |line|
-      line.match?(/\A(?:categories|tags):/)
+      line.match?(/\A(?:categories|tags|description):/)
     end.join
 
     "---\n#{front_matter}---\n"
   end
+
+  normalized
+    .gsub(%r{<style\b[^>]*>.*?</style>}m, '')
+    .gsub(/\{:\s*width="\d+"\s+height="\d+"\s*\}/, '')
+    .strip
 end
 
 def git_output(*args)
-  output, status = Open3.capture2('git', *args)
-  status.success? ? output : nil
+  output, status = Open3.capture2('git', *args, binmode: true)
+  status.success? ? output.force_encoding(Encoding::UTF_8).scrub : nil
 end
 
 Jekyll::Hooks.register :posts, :post_init do |post|

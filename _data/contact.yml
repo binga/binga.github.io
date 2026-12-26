@@ -1,23 +1,39 @@
-#  The contact options.
+# The contact options.
 
 - type: github
+  label: GitHub
   icon: "fab fa-github"
 
 - type: twitter
+  label: X (Twitter)
   icon: "fa-brands fa-x-twitter"
 
 - type: linkedin
-  icon: 'fab fa-linkedin'
-  url: 'https://www.linkedin.com/in/phanisrikanth/'
+  label: LinkedIn
+  icon: "fab fa-linkedin"
+  url: "https://www.linkedin.com/in/phanisrikanth/"
 
 - type: kaggle
+  label: Kaggle
   icon: "fab fa-kaggle"
-  url: 'https://www.kaggle.com/phanisrikanth'
+  url: "https://www.kaggle.com/phanisrikanth"
 
 - type: hugging-face
+  label: Hugging Face
   icon: "fas fa-robot"
-  url: 'https://huggingface.co/binga'
+  url: "https://huggingface.co/binga"
 
 - type: google-scholar
+  label: Google Scholar
   icon: "fas fa-graduation-cap"
-  url: 'https://scholar.google.com/citations?user=QW4NmcoAAAAJ'
+  url: "https://scholar.google.com/citations?user=QW4NmcoAAAAJ"
+
+- type: email
+  label: Email
+  icon: "fas fa-envelope"
+  noblank: true
+
+- type: rss
+  label: RSS Feed
+  icon: "fas fa-rss"
+  noblank: true

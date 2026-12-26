@@ -1,0 +1,73 @@
+<!--
+  Jekyll Simple Search loader
+  See: <https://github.com/christian-fei/Simple-Jekyll-Search>
+-->
+
+{% capture result_elem %}
+  <article class="px-1 px-sm-2 px-lg-4 px-xl-0">
+    <header>
+      <h2><a href="{url}">{title}</a></h2>
+      <div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1">
+        {categories}
+        {tags}
+      </div>
+    </header>
+    <p>{content}</p>
+  </article>
+{% endcapture %}
+
+{% capture not_found %}<p class="mt-5">{{ site.data.locales[include.lang].search.no_results }}</p>{% endcapture %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('search-input');
+    const resultsContainer = document.getElementById('search-results');
+    const statusEl = document.getElementById('search-status');
+
+    SimpleJekyllSearch({
+      searchInput,
+      resultsContainer,
+      json: '{{ '/assets/js/data/search.json' | relative_url }}',
+      searchResultTemplate: '{{ result_elem | strip_newlines }}',
+      noResultsText: '{{ not_found }}',
+      templateMiddleware: function(prop, value, template) {
+        if (prop === 'categories') {
+          if (value === '') {
+            return `${value}`;
+          } else {
+            return `<div class="me-sm-4"><i class="far fa-folder fa-fw" aria-hidden="true"></i>${value}</div>`;
+          }
+        }
+
+        if (prop === 'tags') {
+          if (value === '') {
+            return `${value}`;
+          } else {
+            return `<div><i class="fa fa-tag fa-fw" aria-hidden="true"></i>${value}</div>`;
+          }
+        }
+      }
+    });
+
+    if (resultsContainer && statusEl) {
+      const announceResults = () => {
+        const query = searchInput ? searchInput.value.trim() : '';
+        if (!query) {
+          statusEl.textContent = '';
+          return;
+        }
+        const count = resultsContainer.querySelectorAll('article').length;
+        if (count === 0) {
+          statusEl.textContent = 'No search results found.';
+        } else if (count === 1) {
+          statusEl.textContent = '1 search result found.';
+        } else {
+          statusEl.textContent = `${count} search results found.`;
+        }
+      };
+
+      const observer = new MutationObserver(announceResults);
+      observer.observe(resultsContainer, { childList: true });
+    }
+  });
+</script>

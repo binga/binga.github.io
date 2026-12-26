@@ -12,19 +12,33 @@
     <time>{{ 'now' | date: '%Y' }}</time>
 
     {% if site.social.links %}
-    <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>.
+      <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>.
     {% else %}
-    <em class="fst-normal">{{ site.social.name }}</em>.
+      <em class="fst-normal">{{ site.social.name }}</em>.
     {% endif %}
 
     {% if site.data.locales[include.lang].copyright.brief %}
-    <span
-      data-bs-toggle="tooltip"
-      data-bs-placement="top"
-      title="{{ site.data.locales[include.lang].copyright.verbose }}"
-    >
+      <span
+        data-bs-toggle="tooltip"
+        data-bs-placement="top"
+        title="{{ site.data.locales[include.lang].copyright.verbose }}"
+      >
         {{- site.data.locales[include.lang].copyright.brief -}}
       </span>
+    {% endif %}
+  </p>
+
+  <p class="footer-links">
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <span aria-hidden="true"> &middot; </span>
+    <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>
+    {% if site.social.email %}
+      {% assign email_parts = site.social.email | split: '@' %}
+      <span aria-hidden="true"> &middot; </span>
+      <a
+        href="javascript:void(location.href='mailto:'+['{{ email_parts[0] }}','{{ email_parts[1] }}'].join('@'))"
+        aria-label="Email {{ site.social.name }}"
+      >Email</a>
     {% endif %}
   </p>
 </footer>

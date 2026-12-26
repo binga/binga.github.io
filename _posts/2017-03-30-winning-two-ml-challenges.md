@@ -38,7 +38,7 @@ Source code here: https://github.com/binga/AnalyticsVidhya_Minihack
 
 This challenge was about building a model that predicts a given user's ratings (from 0 to 10 stars) for a given item based on past ratings on other items and/or other information. The dataset approximately had one million data points and contained information about 40000 users, 120 items and the distribution of ratings was good enough to build a good recommendation engine.
 
-![Recommendation Challenge](/assets/img/posts/winning-two-ml-challenges/1.webp)
+![Recommendation Challenge](/assets/img/posts/winning-two-ml-challenges/1.webp){: width="534" height="387" }
 
 As we were only given user_id, item_id and rating, there was no scope for feature engineering in this challenge. The data contained about a million data points and hence I split the entire dataset into a train and a validation set without any cross-validation loops. I started off with a collaborative filtering model in Python and a single CF model with 50 factors scored in the top 20%ile on leaderboard. Increasing or decreasing number of latent factors wasn't contributing to an increase in score. However, ensembling 5 same kind of CF models with different random seed gave a significant boost, almost up to 3% and this model put me 2nd on the leaderboard, at the end of day one (in a 3-day challenge).
 

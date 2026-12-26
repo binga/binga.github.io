@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex, follow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Redirecting to {{ page.redirect_to }}</title>
+    <link rel="canonical" href="{{ page.redirect_to | absolute_url }}">
+    <meta http-equiv="refresh" content="0; url={{ page.redirect_to | relative_url }}">
+    <script>
+      window.location.replace("{{ page.redirect_to | relative_url }}");
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Redirecting&hellip;</h1>
+      <p>
+        This page has moved to
+        <a href="{{ page.redirect_to | relative_url }}">{{ page.redirect_to | absolute_url }}</a>.
+      </p>
+    </main>
+  </body>
+</html>

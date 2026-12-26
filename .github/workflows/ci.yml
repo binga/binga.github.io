@@ -1,0 +1,47 @@
+name: "PR Build Validation"
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+    paths-ignore:
+      - .gitignore
+      - README.md
+      - LICENSE
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ci-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@c04864c8440636611d91260c6d4f607989d5d39e # v1
+        with:
+          ruby-version: 3.3
+          bundler-cache: true
+
+      - name: Build site (production, C locale check)
+        run: LC_ALL=C bundle exec jekyll build
+        env:
+          JEKYLL_ENV: "production"
+
+      - name: Validate HTML and internal links
+        run: |
+          bundle exec htmlproofer _site \
+            --disable-external \
+            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
