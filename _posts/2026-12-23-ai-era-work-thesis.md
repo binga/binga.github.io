@@ -14,7 +14,7 @@ tags: [work, agents, post-training, evals, ai-data]
 
 In 2026, there are four ways to make money in software: sell tokens, sell data, sell ads, or sell outcomes. I'm only talking about software and the digital economy here, not hardware.
 
-![Four equal hand-drawn blocks labeled Tokens, Data, Ads and Outcomes: the four broad ways to make money in software.](/assets/img/posts/ai-era-work-thesis/business-models-plain.png)
+![Four equal hand-drawn blocks labeled Tokens, Data, Ads and Outcomes: the four broad ways to make money in software.](/assets/img/posts/ai-era-work-thesis/business-models-plain.png){: width="1440" height="586" }
 
 - **Selling tokens** means serving model output at high throughput, for every kind of task and user.
 - **Selling data** means building environments and datasets that encode the real world, so models can act in it and improve. Modern AI was built on compute, algorithms and data, and in 2026 data has one of the biggest headrooms of the three. That's why RL environment and data companies are multiplying. Tokens and data are separate businesses, but that's a separate post.
@@ -27,7 +27,7 @@ What about SaaS? It moves into token space. Most apps become harnesses on top of
 
 PMs, data scientists, engineers, GTM, sales and marketing are collapsing into two roles: builder and seller. PMs and data scientists are able to code and get prototypes in. Engineers can write specs. The barrier to crossing functions has dropped, and people who move across roles quickly get far more done at machine speed.
 
-![PMs, data scientists, engineers, GTM, sales and marketing above a bracket that splits into two arrows, one to Builder and one to Seller.](/assets/img/posts/ai-era-work-thesis/two-roles-plain.png)
+![PMs, data scientists, engineers, GTM, sales and marketing above a bracket that splits into two arrows, one to Builder and one to Seller.](/assets/img/posts/ai-era-work-thesis/two-roles-plain.png){: width="1440" height="880" }
 
 ## 3. Builder, seller, or both?
 
@@ -39,31 +39,31 @@ This is the biggest question many people in software face today. Building and se
 
 If you are good at **both**, you are unstoppable. Naval Ravikant said it in [2018](https://x.com/naval/status/1002104154737684480): "Learn to sell. Learn to build. If you can do both, you will be unstoppable." That principle still holds.
 
-![Hand-drawn Venn diagram with Builder on the left and Seller on the right; the overlap is marked Both, FDE.](/assets/img/posts/ai-era-work-thesis/builder-seller-both-plain.png)
+![Hand-drawn Venn diagram with Builder on the left and Seller on the right; the overlap is marked Both, FDE.](/assets/img/posts/ai-era-work-thesis/builder-seller-both-plain.png){: width="1440" height="944" }
 
 The forward deployed engineer (FDE) is the clearest mix of both. FDEs are deeply technical and understand customer problems well. They should think from first principles, work backwards, find the bottlenecks and the areas where AI value will be highest, and implement there. They are also a feedback loop to the product side, the people producing the tokens, so models get very good at those capabilities.
 
 FDE roles are going through the roof. [Lenny's chart](https://x.com/lennysan/status/2120244660123902315) from November 2026 shows 1,450 open FDE jobs, 4.6x in a year. The data is from TrueUp and covers open roles at tech companies.
 
-![FDE openings are exploding: 1,450 open FDE jobs, 4.6x in a year](/assets/img/posts/ai-era-work-thesis/fde-openings.jpg)
+![FDE openings are exploding: 1,450 open FDE jobs, 4.6x in a year](/assets/img/posts/ai-era-work-thesis/fde-openings.jpg){: width="1456" height="1265" }
 
 ## 4. Knowing what you want, and knowing when you have it
 
 Execution is cheap now. The scarce parts are writing a good specification and verifying the output. For anything done on a computer, that means a spec (or prompt) for the task plus the right verifier. If you get both right, execution follows and you have something to show.
 
-![Spec plus verifier, marked as the scarce parts, leading down to execution and then to something to show.](/assets/img/posts/ai-era-work-thesis/spec-and-verifier-plain.png)
+![Spec plus verifier, marked as the scarce parts, leading down to execution and then to something to show.](/assets/img/posts/ai-era-work-thesis/spec-and-verifier-plain.png){: width="1440" height="896" }
 
 ## 5. Judgment and taste are the bottleneck
 
 Because specifying and verifying matter so much, judgment and taste become the critical skills. People will increasingly be measured on their judgment in getting work done, not on raw execution, code, slides etc.
 
-![Balance scale with judgment and taste on the lowered side, outweighing raw execution, code and slides on the raised side.](/assets/img/posts/ai-era-work-thesis/judgment-and-taste-plain.png)
+![Balance scale with judgment and taste on the lowered side, outweighing raw execution, code and slides on the raised side.](/assets/img/posts/ai-era-work-thesis/judgment-and-taste-plain.png){: width="1440" height="752" }
 
 ## 6. AI is a multiplier
 
 AI raises the floor of every discipline for anyone, and that makes domain experts more valuable, not less. Deep specialists get the most out of AI. They know which problems need solving, they know where the frontier is, and they know how to verify the solutions. People who know things can get a lot more done with it.
 
-![Illustrative sketch: AI raises the floor for everyone, and domain experts rise highest above the new floor.](/assets/img/posts/ai-era-work-thesis/ai-multiplier-plain.png)
+![Illustrative sketch: AI raises the floor for everyone, and domain experts rise highest above the new floor.](/assets/img/posts/ai-era-work-thesis/ai-multiplier-plain.png){: width="1440" height="968" }
 
 ## 7. Labs will cover most of the economy, and data is the new bottleneck
 
@@ -71,7 +71,7 @@ Frontier labs' models will do extremely well in most economically valuable domai
 
 Two good places to look: Karpathy's vibe-coded [US Job Market Visualizer](https://karpathy.ai/jobs/) ([code](https://github.com/karpathy/jobs)), a treemap of 342 occupations from the US Bureau of Labor Statistics, and [Mercor's](https://x.com/mercor/status/2110557079027265653) [Benchmark Map of the US economy](https://www.mercor.com/research/labor-index/benchmark-map/). Mercor finds that AI benchmarks cover only 208 of 923 occupations, and that 90% of hours worked in the US are not well covered.
 
-![Mercor's Benchmark Map: 923 occupations in 22 job families, shaded by AI benchmark coverage. 208 of 923 have a task with at least 5 benchmark prompts.](/assets/img/posts/ai-era-work-thesis/mercor-benchmark-map.png)
+![Mercor's Benchmark Map: 923 occupations in 22 job families, shaded by AI benchmark coverage. 208 of 923 have a task with at least 5 benchmark prompts.](/assets/img/posts/ai-era-work-thesis/mercor-benchmark-map.png){: width="1089" height="787" }
 _Source: [Mercor's Benchmark Map](https://www.mercor.com/research/labor-index/benchmark-map/)_
 
 AI data companies speed this up. They build the training datasets, and because labs value these datasets highly, there is a lot of money in this market.
@@ -88,4 +88,4 @@ Some people call this full automation. I dislike the term. Someone still has to 
 
 So the nature of human work changes. Models handle the low-level tasks, and judgment becomes the critical bottleneck in every domain.
 
-![A loop between a person and models. The person says what they want, models do the low-level tasks, and the person decides whether it is right. That judgment is the bottleneck.](/assets/img/posts/ai-era-work-thesis/work-changes-plain.png)
+![A loop between a person and models. The person says what they want, models do the low-level tasks, and the person decides whether it is right. That judgment is the bottleneck.](/assets/img/posts/ai-era-work-thesis/work-changes-plain.png){: width="1440" height="952" }

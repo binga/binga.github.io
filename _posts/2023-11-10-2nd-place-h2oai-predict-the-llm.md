@@ -44,7 +44,7 @@ With huggingface hosting so many models, the open_llm_leaderboard shows top mode
 
 Lastly, these models were not perfectly correlated and that led to nice performance on averaging. So, a straight average of predictions (not oof predictions) from the 9 models below, with different seeds, led to 0.63 on the leaderboard.
 
-![Model Architecture](/assets/img/posts/2nd-place-h2oai-predict-the-llm/architecture.png)
+![Model Architecture](/assets/img/posts/2nd-place-h2oai-predict-the-llm/architecture.png){: width="1364" height="572" }
 _Decoder Finetuning with Classification Head -- 9 models averaged for final submission_
 
 5 days prior to the competition end, Kha and I decided to team up and his optimization work (details in the next section) was a big part of this solution going from **0.63 to 0.50** on the public leaderboard.
@@ -77,7 +77,7 @@ You may wonder why there are some highly manual steps. In general, they are just
 
 The optimization function is highly customized and straightforward, that can be applied to any submission!
 
-![Optimization Process](/assets/img/posts/2nd-place-h2oai-predict-the-llm/optimization.png)
+![Optimization Process](/assets/img/posts/2nd-place-h2oai-predict-the-llm/optimization.png){: width="1059" height="339" }
 _Original prediction + Assignment binary version = Final Custom Optimized_
 
 ```python
@@ -144,7 +144,7 @@ However if the binarized version is retrieved (simply by using an argmax functio
 
 So I have to train a k-fold on the question (suppose k=5), do the split on the train data, and also do the split on the pseudo data. In a single fold training, the 4/5 parts of train data plus the 4/5 parts of pseudo data will serve as training data, the 1/5 remaining part of train data will serve as validation data, and the 1/5 remaining part of pseudo data will serve as test data (that needs prediction). This strategy can ensure that the test prediction on the 1/5 test part will not have bias towards its existing target knowledge.
 
-![Pseudo-labeling Strategy](/assets/img/posts/2nd-place-h2oai-predict-the-llm/pseudo-labeling.png)
+![Pseudo-labeling Strategy](/assets/img/posts/2nd-place-h2oai-predict-the-llm/pseudo-labeling.png){: width="558" height="327" }
 _K-fold pseudo-labeling: train data with original labels + test data with optimized pseudo labels_
 
 With pseudo training and LightGBM modeling, I observed a nice-size score boost of about 0.1 to 0.15 on the raw deberta-v3-large submission. But as Phani didn't generate out-of-fold LLM predictions so I couldn't implement these two methods although I have the code.

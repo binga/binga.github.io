@@ -21,9 +21,9 @@ To conclude, I would like to thank HackerEarth, Societe Generale, mentors and mo
 
 And yes... we partied long and hard that night! :-)
 
-![Team Photo 1](/assets/img/posts/winning-hackerearth-ml-challenge/1.webp)
-![Team Photo 2](/assets/img/posts/winning-hackerearth-ml-challenge/2.webp)
-![Team Photo 3](/assets/img/posts/winning-hackerearth-ml-challenge/3.webp)
+![Team Photo 1](/assets/img/posts/winning-hackerearth-ml-challenge/1.webp){: width="1280" height="960" }
+![Team Photo 2](/assets/img/posts/winning-hackerearth-ml-challenge/2.webp){: width="1280" height="960" }
+![Team Photo 3](/assets/img/posts/winning-hackerearth-ml-challenge/3.webp){: width="1280" height="960" }
 
 Our team with the amazing mentors and Societe Generale India CEO
 
