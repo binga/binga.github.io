@@ -1,0 +1,36 @@
+---
+layout: compress
+swcache: true
+---
+
+[
+  {% for post in site.posts %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "categories": {{ post.categories | join: ', ' | jsonify }},
+    "tags": {{ post.tags | join: ', ' | jsonify }},
+    "date": {{ post.date | jsonify }},
+    {% capture content -%}{% include post-summary.html full_text=true %}{%- endcapture -%}
+    "content": {{ content | jsonify }}
+  },
+  {% endfor %}
+  {
+    "title": "Resume — {{ site.data.resume.name }}",
+    "url": {{ '/resume/' | relative_url | jsonify }},
+    "categories": "Resume",
+    "tags": "applied-ai, netapp, microsoft, evaluations, ml",
+    "date": "",
+    {% capture resume_text %}{{ site.data.resume.summary }} {% for item in site.data.resume.experience %}{{ item.role }} {{ item.company }} {{ item.period }} {% for b in item.bullets %}{% if b.label %}{{ b.label }} {{ b.text }} {% else %}{{ b }} {% endif %}{% endfor %}{% endfor %}{% for p in site.data.resume.projects %}{{ p.title }} {{ p.year }} {{ p.description }} {% endfor %}{% for tf in site.data.resume.technical_focus %}{{ tf.category }} {{ tf.items }} {% endfor %}{% for edu in site.data.resume.education %}{{ edu.degree }} {{ edu.year }} {% endfor %}{% for pub in site.data.resume.publications_and_patents %}{{ pub.title }} {{ pub.detail }} {{ pub.venue }} {% endfor %}{% endcapture %}
+    "content": {{ resume_text | strip | jsonify }}
+  },
+  {
+    "title": "Recommendations",
+    "url": {{ '/recommendations/' | relative_url | jsonify }},
+    "categories": "Recommendations",
+    "tags": "reading-list, essays",
+    "date": "",
+    {% capture rec_text %}Curated articles and essays: {% for r in site.data.recommendations %}{{ r.title }} ({{ r.year }}) {{ r.tags | join: ' ' }} {% endfor %}{% endcapture %}
+    "content": {{ rec_text | strip | jsonify }}
+  }
+]
