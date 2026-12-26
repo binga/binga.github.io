@@ -10,25 +10,6 @@ permalink: /
 
 <p>My work spans enterprise AI, document intelligence, privacy, retrieval, agents, and efficient models.</p>
 
-<nav class="home-quick-links" aria-label="Key pages">
-  <a class="home-quick-link home-quick-link--primary" href="{{ '/posts/' | relative_url }}">
-    <i class="fas fa-newspaper fa-fw me-1" aria-hidden="true"></i>
-    Writing
-  </a>
-  <a class="home-quick-link" href="{{ '/resume/' | relative_url }}">
-    <i class="fas fa-file-alt fa-fw me-1" aria-hidden="true"></i>
-    Resume
-  </a>
-  <a class="home-quick-link" href="{{ '/assets/docs/Phani_Srikanth_Resume.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">
-    <i class="fas fa-file-pdf fa-fw me-1" aria-hidden="true"></i>
-    Resume PDF
-  </a>
-  <a class="home-quick-link" href="{{ '/recommendations/' | relative_url }}">
-    <i class="fas fa-bookmark fa-fw me-1" aria-hidden="true"></i>
-    Recommendations
-  </a>
-</nav>
-
 <h2>What I do</h2>
 
 <ul>
@@ -48,27 +29,3 @@ permalink: /
 <p>Happy to talk about data science and machine learning, career development, interesting people on the internet, and systems thinking.</p>
 
 <p>Fun fact: I never uttered a word until I turned three.</p>
-
-<h2>Selected writing</h2>
-
-{% assign featured_slugs = "ai-era-work-thesis,dissecting-the-frontierswe-benchmark,preference-data-failures-in-nlp-labeling,search-for-coding-agents,2nd-place-h2oai-predict-the-llm" | split: "," %}
-<ul class="selected-writing">
-  {% for slug in featured_slugs %}
-    {% assign match = site.posts | where: "slug", slug | first %}
-    {% if match %}
-      <li class="selected-writing__item">
-        <a href="{{ match.url | relative_url }}" class="selected-writing__title">{{ match.title }}</a>
-        <time class="selected-writing__date" datetime="{{ match.date | date_to_xmlschema }}">
-          {{- match.date | date: "%b %Y" -}}
-        </time>
-        {% if match.description %}
-          <p class="selected-writing__desc">{{ match.description }}</p>
-        {% endif %}
-      </li>
-    {% endif %}
-  {% endfor %}
-</ul>
-
-<p class="selected-writing__more">
-  <a href="{{ '/posts/' | relative_url }}">View all {{ site.posts.size }} posts &rarr;</a>
-</p>
