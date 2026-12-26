@@ -1,0 +1,52 @@
+{%- if page.url == '/' or page.url == '/resume/' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "{{ page.url | absolute_url }}#profilepage",
+  "url": "{{ page.url | absolute_url }}",
+  "name": {{ page.title | default: site.title | jsonify }},
+  "description": {{ page.description | default: site.description | strip | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "{{ '/' | absolute_url }}#person",
+    "name": {{ site.data.resume.name | jsonify }},
+    "url": "{{ '/' | absolute_url }}",
+    "image": "{{ site.avatar | absolute_url }}",
+    "jobTitle": "Principal Scientist & Director, Applied AI",
+    "description": {{ site.data.resume.summary | strip | jsonify }},
+    "worksFor": {
+      "@type": "Organization",
+      "name": "NetApp"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Hyderabad",
+      "addressCountry": "IN"
+    },
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "National Institute of Technology Warangal"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "University of San Francisco"
+      }
+    ],
+    "knowsAbout": [
+      "Applied AI",
+      "Enterprise AI",
+      "Document Intelligence",
+      "Agentic Search",
+      "Retrieval-Augmented Generation",
+      "AI Guardrails",
+      "Agent Evaluations",
+      "Synthetic Data",
+      "Machine Learning"
+    ],
+    "sameAs": {{ site.social.links | jsonify }}
+  }
+}
+</script>
+{%- endif -%}

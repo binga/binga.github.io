@@ -1,0 +1,81 @@
+---
+layout: null
+permalink: /llms-full.txt
+sitemap: false
+---
+# {{ site.title }} — Full Site Context
+
+> {{ site.description }}
+
+Canonical URL: {{ '/' | absolute_url }}
+Resume PDF: {{ site.data.resume.pdf_url | absolute_url }}
+Atom Feed: {{ '/feed.xml' | absolute_url }}
+
+---
+
+## Resume
+
+**{{ site.data.resume.name }}**
+{{ site.data.resume.location }} | {{ site.data.resume.website.label }} | {{ site.data.resume.linkedin.label }} | {{ site.data.resume.github.label }}
+
+### Summary
+
+{{ site.data.resume.summary }}
+
+### Experience
+
+{% for item in site.data.resume.experience %}
+#### {{ item.role }} ({{ item.period }}){% if item.company != '' %}
+{{ item.company }}{% if item.location != '' %} — {{ item.location }}{% endif %}{% endif %}
+
+{% for bullet in item.bullets -%}
+{% if bullet.label -%}
+- **{{ bullet.label }}** {{ bullet.text }}
+{% else -%}
+- {{ bullet }}
+{% endif -%}
+{% endfor %}
+{% endfor %}
+### Independent Research & Open Source with Agentic Coding
+
+{% for proj in site.data.resume.projects -%}
+- **{{ proj.title }}** ({{ proj.year }}): {{ proj.description }}{% if proj.links.size > 0 %} — {% for l in proj.links %}[{{ l.label }}]({{ l.url }}){% unless forloop.last %}, {% endunless %}{% endfor %}{% endif %}
+{% endfor %}
+### Technical Focus
+
+{% for tf in site.data.resume.technical_focus -%}
+- **{{ tf.category }}**: {{ tf.items }}
+{% endfor %}
+### Education
+
+{% for edu in site.data.resume.education -%}
+- {{ edu.degree }} ({{ edu.year }})
+{% endfor %}
+### Publications and Patents
+
+{% for pub in site.data.resume.publications_and_patents -%}
+- **{{ pub.title }}**{% if pub.detail != '' %} {{ pub.detail }}{% endif %} ({{ pub.venue }})
+{% endfor %}
+---
+
+## Writing (Full Posts)
+
+{% for post in site.posts %}
+### {{ post.title }}
+
+- URL: {{ post.url | absolute_url }}
+- Date: {{ post.date | date: '%Y-%m-%d' }}
+- Categories: {{ post.categories | join: ', ' }}
+- Tags: {{ post.tags | join: ', ' }}
+{% if post.description %}- Summary: {{ post.description }}{% endif %}
+
+{{ post.content | strip_html | replace: '  ', ' ' | strip }}
+
+---
+{% endfor %}
+
+## Curated Reading Recommendations
+
+{% for rec in site.data.recommendations -%}
+- [{{ rec.title }}]({{ rec.url }}) ({{ rec.year }}) — {{ rec.tags | join: ', ' }}
+{% endfor %}

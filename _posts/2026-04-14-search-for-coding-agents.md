@@ -4,8 +4,9 @@ title: "Improving search for coding agents"
 date: 2026-04-14
 author: ps
 slug: search-for-coding-agents
+description: "Benchmarking LightOn's ColGrep semantic code search against grep on a 228-file ML workspace across recall, token efficiency, and latency."
 categories: [Applied AI, Agents and Retrieval]
-tags: [agents, retrieval, benchmarking, developer-tooling]
+tags: [agents, retrieval, benchmarks, developer-tooling]
 ---
 
 [View tweet on X](https://x.com/phanisrikanth33/status/2043774790922904022)
@@ -29,15 +30,14 @@ Curious to see if it performs well, I quickly tested in on an ML workspace of 22
 I would like to capture metrics, for a few queries, across the trifecta - search recall, token efficiency, and latency. Here are the results.
 
 
-|                              |              |             |           |                 |                |              |
-| ---------------------------- | ------------ | ----------- | --------- | --------------- | -------------- | ------------ |
-| Query                        | grep Matches | grep Tokens | grep Time | colgrep Matches | colgrep Tokens | colgrep Time |
-| ensemble                     | 52           | 1,762       | 0.13s     | 15              | 315            | 2.45s        |
-| preventing overfitting       | 1            | 16          | 0.13s     | 15              | 255            | 2.06s        |
-| learning rate scheduling     | 1            | 14          | 0.14s     | 15              | 334            | 2.15s        |
-| GPU memory optimization      | 1            | 14          | 0.13s     | 15              | 245            | 2.12s        |
-| data augmentation strategies | 1            | 14          | 0.14s     | 15              | 323            | 2.09s        |
-| **TOTAL**                    | **56**       | **1,820**   | **0.67s** | **75**          | **1,472**      | **10.87s**   |
+| Query | grep Matches | grep Tokens | grep Time | colgrep Matches | colgrep Tokens | colgrep Time |
+| --- | --- | --- | --- | --- | --- | --- |
+| ensemble | 52 | 1,762 | 0.13s | 15 | 315 | 2.45s |
+| preventing overfitting | 1 | 16 | 0.13s | 15 | 255 | 2.06s |
+| learning rate scheduling | 1 | 14 | 0.14s | 15 | 334 | 2.15s |
+| GPU memory optimization | 1 | 14 | 0.13s | 15 | 245 | 2.12s |
+| data augmentation strategies | 1 | 14 | 0.14s | 15 | 323 | 2.09s |
+| **TOTAL** | **56** | **1,820** | **0.67s** | **75** | **1,472** | **10.87s** |
 
 
 
@@ -55,4 +55,4 @@ I would like to capture metrics, for a few queries, across the trifecta - search
 2. Nifty little CLI tools are here to stay. They help agents with specific functionality outside the model layer.
 3. Every great coding agent needs access to a code search tool for retrieval. ColGrep direction is promising as it efficiently packages a great BM25 search with a competent and strong late interaction model for semantic search. This combo is powerful!
 
-*References:* *[ColGrep / NextPlaid (GitHub)](https://github.com/lightonai/next-plaid)* *|* *[LateOn-Code blog post (HuggingFace)](https://huggingface.co/blog/lightonai/colgrep-lateon-code)*
+*References: [ColGrep / NextPlaid (GitHub)](https://github.com/lightonai/next-plaid) · [LateOn-Code blog post (HuggingFace)](https://huggingface.co/blog/lightonai/colgrep-lateon-code)*

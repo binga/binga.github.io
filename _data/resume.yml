@@ -1,0 +1,160 @@
+# Structured resume extracted verbatim from assets/docs/Phani_Srikanth_Resume.pdf
+
+name: Phani Srikanth
+location: Hyderabad, India
+email: phanisrikanth33@gmail.com
+website:
+  label: phanisrikanth.com
+  url: https://www.phanisrikanth.com/
+linkedin:
+  label: linkedin.com/in/phanisrikanth
+  url: https://www.linkedin.com/in/phanisrikanth/
+github:
+  label: github.com/binga
+  url: https://github.com/binga
+pdf_url: /assets/docs/Phani_Srikanth_Resume.pdf
+
+summary: >-
+  Applied AI Scientist and Lead with 12+ years building ML models and evals for enterprise data.
+  Started India teams from zero at Reliance Jio, Microsoft Security Research India and NetApp
+  Research & Data Science India, and shipped products with ML/AI. Today, Director of Applied AI
+  at NetApp, driving Applied Science efforts across data classification, guardrails, retrieval
+  and inference optimizations.
+
+experience:
+  - role: "Principal Scientist & Director, Applied AI | India Site Lead, Data & Applied Science"
+    company: NetApp
+    location: "Hyderabad, India - Remote"
+    period: "May 2023 – Present"
+    bullets:
+      - >-
+        Repositioned NetApp AI Data Engine as the Governed Context Layer for Enterprise AI, a company
+        priority. Delivered multimodal doc parsing, NetApp Data Classification, guardrails, retrieval,
+        and inference optimizations.
+      - >-
+        Owned enterprise deployment readiness through agentic evals across LLMs, agent harnesses,
+        public benchmarks, and internally built synthetic datasets.
+      - >-
+        Scaled NetApp’s India AI/ML team from 1 to 12 applied scientists, resulting in 10+ patent
+        filings and A* conference publications; presented at NetApp INSIGHT 2024 and 2025.
+
+  - role: "Principal Applied Scientist & Manager"
+    company: Microsoft
+    location: "Hyderabad, India & Redmond, WA, USA"
+    period: "Mar 2019 – May 2023"
+    bullets:
+      - >-
+        Shipped ML models to production across Microsoft Defender for Endpoint, Web, and Email within
+        Microsoft Security Research, in principal IC and people-manager roles.
+      - >-
+        Owned migration of 30+ ML models for Outlook email protection to a novel training and
+        inference stack, cutting memory by 30% with no loss in performance; retired 10+ models that
+        added no value in evaluations.
+
+  - role: "Earlier Data Science Roles"
+    company: ""
+    location: ""
+    period: "Sep 2014 – Jan 2019"
+    bullets:
+      - label: "Atrium (YC W18), ML Consultant:"
+        text: >-
+          Fine-tuned a legal language model on EDGAR filings and built legal-clause retrieval with
+          embeddings and ANN search.
+      - label: "Reliance Jio:"
+        text: >-
+          Built its first 100+ node on-prem data platform and grew data science and engineering from
+          1 to 10+ as Jio scaled to 100M DAU.
+      - label: "Housing.com:"
+        text: >-
+          Built ML classifiers to detect and purge stale real-estate listings; owned data creation,
+          model training, and evals.
+
+projects:
+  - title: "RL Environments for Agent Evals"
+    year: "2026"
+    description: >-
+      Built Harbor-compatible environments for real-world workflows, with simulators, oracle
+      solutions and graders that resist reward hacking.
+    links: []
+
+  - title: "GPU Mode Cholesky"
+    year: "2026"
+    description: >-
+      Built an agentic autoresearch loop for B200 GPU kernel optimization, automating idea
+      generation, implementation, correctness and speedup checks; placed 30th of 106.
+    links:
+      - label: code
+        url: https://github.com/binga/gpumode_cholesky
+      - label: leaderboard
+        url: https://www.gpumode.com/leaderboard/776?tab=rankings
+
+  - title: "ICDAR 2026 DocVQA"
+    year: "2026"
+    description: >-
+      Built an agentic multimodal harness that improved document understanding by 12× using document
+      navigation, visual inspection, and precise text extraction.
+    links:
+      - label: code
+        url: https://github.com/binga/icdar-docvqa2026
+      - label: report
+        url: https://github.com/binga/icdar-docvqa2026/blob/main/paper/Paper%20-%20Harness%20Engineering%20for%20Document%20VQA%20-%20Agentic%20Exploration%20via%20Code%20Execution.pdf
+
+  - title: "ICDAR 2026 Writer Identification"
+    year: "2026"
+    description: >-
+      Used coding agents and serverless ML to build an ensemble placing 6th of 113 teams via
+      pseudo-labeling, seed ensembling, and calibrated open-set rejection.
+    links:
+      - label: code
+        url: https://github.com/binga/kaggle-icdar2026-writer-identification
+      - label: leaderboard
+        url: https://www.kaggle.com/competitions/icdar-2026-circleid-writer-identification/leaderboard
+
+  - title: "ACCIDENT @ CVPR 2026"
+    year: "2026"
+    description: >-
+      Built an agentic video-reasoning harness with temporal navigation, frame-level inspection, and
+      three-pass self-consistency, improving private score by 43%; placed 10th of 106.
+    links:
+      - label: code
+        url: https://github.com/binga/kaggle-accident-cvpr
+      - label: leaderboard
+        url: https://www.kaggle.com/competitions/accident/leaderboard
+
+  - title: "Predict the LLM"
+    year: "2023"
+    description: >-
+      Fine-tuned small LMs incl. Mistral 7B for source-model classification; ensemble placed 2nd of
+      106 teams.
+    links:
+      - label: code
+        url: https://github.com/binga/kaggle-predict-the-llm
+      - label: leaderboard
+        url: https://www.kaggle.com/competitions/h2oai-predict-the-llm/leaderboard
+
+technical_focus:
+  - category: "AI systems"
+    items: "agentic search, RAG, context assembly, guardrails"
+  - category: "Evaluation"
+    items: "agent harnesses, LLM judges, synthetic datasets"
+  - category: "ML"
+    items: "classification, multimodal document AI, synthetic data creation"
+  - category: "Foundations"
+    items: "Python, SQL, PyTorch, vLLM, Docker, Modal"
+
+education:
+  - degree: "Deep Learning, fast.ai, University of San Francisco, USA"
+    year: "2018"
+  - degree: "Bachelor’s in Electrical Engineering, National Institute of Technology Warangal, India"
+    year: "2012"
+
+publications_and_patents:
+  - title: "Open Your Eyes: Benchmarking Fabricated Realities and Weaponized Ethics in VLMs..."
+    detail: "(last author) – adversarial benchmark of prompt-injection attacks on VLM agents"
+    venue: "ECCV, 2026"
+  - title: "Data Preparation Engine(s) for Secure and Compliant Data Collections..., US-20260080099-A1"
+    detail: ""
+    venue: "2025"
+  - title: "Additional patent filings across cybersecurity and Document AI"
+    detail: ""
+    venue: "2024–2025"
