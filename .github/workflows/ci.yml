@@ -45,3 +45,6 @@ jobs:
           bundle exec htmlproofer _site \
             --disable-external \
             --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+
+      - name: Validate llms-full.txt
+        run: LC_ALL=C ruby tools/validate-llms-full.rb _site/llms-full.txt

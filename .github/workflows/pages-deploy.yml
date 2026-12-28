@@ -53,6 +53,9 @@ jobs:
             --disable-external \
             --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
 
+      - name: Validate llms-full.txt
+        run: ruby tools/validate-llms-full.rb "_site${{ steps.pages.outputs.base_path }}/llms-full.txt"
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
