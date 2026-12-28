@@ -65,11 +65,16 @@ Atom Feed: {{ '/feed.xml' | absolute_url }}
 
 - URL: {{ post.url | absolute_url }}
 - Date: {{ post.date | date: '%Y-%m-%d' }}
+{%- if post.last_modified_at and post.last_modified_at != post.date %}
+- Updated: {{ post.last_modified_at | date: '%Y-%m-%d' }}
+{%- endif %}
 - Categories: {{ post.categories | join: ', ' }}
 - Tags: {{ post.tags | join: ', ' }}
-{% if post.description %}- Summary: {{ post.description }}{% endif %}
+{%- if post.description %}
+- Summary: {{ post.description }}
+{%- endif %}
 
-{{ post.content | strip_html | replace: '  ', ' ' | strip }}
+{{ post.llm_markdown | strip }}
 
 ---
 {% endfor %}
